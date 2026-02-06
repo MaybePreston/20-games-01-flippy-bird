@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://ck730d57wjrxi"]
+
+[ext_resource type="Script" uid="uid://cvttmf1g07cgr" path="res://game.gd" id="1_lnu2h"]
+[ext_resource type="Script" uid="uid://c2xvnx78pbg2o" path="res://scripts/death_borders.gd" id="2_lnu2h"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cpr0p"]
+size = Vector2(200, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_78awf"]
+size = Vector2(200, 20)
+
+[node name="Game" type="Node2D" unique_id=1603959336]
+script = ExtResource("1_lnu2h")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=535566982]
+zoom = Vector2(0.5, 0.5)
+
+[node name="deathBorders" type="Area2D" parent="." unique_id=489305561]
+script = ExtResource("2_lnu2h")
+
+[node name="Floor" type="CollisionShape2D" parent="deathBorders" unique_id=1344829200]
+position = Vector2(13, 662)
+shape = SubResource("RectangleShape2D_cpr0p")
+
+[node name="Ceiling" type="CollisionShape2D" parent="deathBorders" unique_id=879753052]
+position = Vector2(-2, -668)
+shape = SubResource("RectangleShape2D_78awf")
+
+[node name="playButton" type="Button" parent="." unique_id=706705666]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -210.5
+offset_top = -98.5
+offset_right = 210.5
+offset_bottom = 98.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Play"
+
+[connection signal="body_entered" from="deathBorders" to="." method="_on_death_borders_body_entered"]
+[connection signal="pressed" from="playButton" to="." method="_on_button_pressed"]

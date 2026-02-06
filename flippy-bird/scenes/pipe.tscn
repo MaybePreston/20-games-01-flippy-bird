@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://cydfcrkbm4mlp"]
+
+[ext_resource type="Script" uid="uid://cyuva8n8iavfd" path="res://scripts/pipe.gd" id="1_arpqm"]
+[ext_resource type="Texture2D" uid="uid://dqv226cv70oei" path="res://assets/icon.svg" id="2_8p0di"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ejsh2"]
+size = Vector2(86, 1000)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_arpqm"]
+size = Vector2(20, 487)
+
+[node name="Pipe" type="Node2D" unique_id=199417173]
+script = ExtResource("1_arpqm")
+
+[node name="bottomPipe" type="Area2D" parent="." unique_id=982077332]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="bottomPipe" unique_id=1007808566]
+position = Vector2(0, 675)
+scale = Vector2(2, 1)
+shape = SubResource("RectangleShape2D_ejsh2")
+
+[node name="Sprite2D" type="Sprite2D" parent="bottomPipe/CollisionShape2D" unique_id=282172083]
+position = Vector2(2.000004, 1)
+scale = Vector2(0.640625, 7.7812505)
+texture = ExtResource("2_8p0di")
+
+[node name="topPipe" type="Area2D" parent="." unique_id=1113025125]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="topPipe" unique_id=705059716]
+position = Vector2(0, -675)
+scale = Vector2(2, 1)
+shape = SubResource("RectangleShape2D_ejsh2")
+
+[node name="Sprite2D" type="Sprite2D" parent="topPipe/CollisionShape2D" unique_id=2076719860]
+position = Vector2(1.0000019, -1)
+scale = Vector2(0.671875, 7.8125)
+texture = ExtResource("2_8p0di")
+
+[node name="Flipper" type="Area2D" parent="." unique_id=1117045998]
+collision_layer = 4
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Flipper" unique_id=1905221684]
+position = Vector2(135, -11.5)
+shape = SubResource("RectangleShape2D_arpqm")
+
+[node name="Timer" type="Timer" parent="." unique_id=1805801616]
+wait_time = 6.0
+autostart = true
+
+[connection signal="body_entered" from="bottomPipe" to="." method="_on_bottom_pipe_body_entered"]
+[connection signal="body_entered" from="topPipe" to="." method="_on_top_pipe_body_entered"]
+[connection signal="body_entered" from="Flipper" to="." method="_on_flipper_body_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

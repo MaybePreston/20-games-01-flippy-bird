@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://0mtgxx2l5eca"]
+
+[ext_resource type="Script" uid="uid://r0xnk3okdgue" path="res://scripts/bird.gd" id="1_hq4t0"]
+[ext_resource type="Texture2D" uid="uid://dqv226cv70oei" path="res://assets/icon.svg" id="1_pgdr2"]
+[ext_resource type="Script" uid="uid://cb1ykgjkfiwwj" path="res://scripts/controller.gd" id="2_twsrt"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_b7mtg"]
+radius = 5.9033885
+
+[node name="Bird" type="Node2D" unique_id=106489852]
+script = ExtResource("1_hq4t0")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1261012335]
+collision_layer = 7
+collision_mask = 7
+script = ExtResource("2_twsrt")
+fallSpeed = null
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1374419004]
+texture = ExtResource("1_pgdr2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=738394996]
+scale = Vector2(10, 10)
+shape = SubResource("CircleShape2D_b7mtg")
